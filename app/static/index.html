@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXPIM · Управленческая аналитика</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">EXPIM <span>управленческая аналитика</span></div>
+  <form id="filters" class="filters" autocomplete="off">
+    <label>С <input type="date" name="from"></label>
+    <label>По <input type="date" name="to"></label>
+    <button type="button" id="allPeriod" class="link">весь период</button>
+    <label>Площадка
+      <select name="marketplace"><option value="">Все</option></select>
+    </label>
+    <label>Товар
+      <select name="product_id"><option value="">Все</option></select>
+    </label>
+  </form>
+  <div class="actions">
+    <button type="button" data-open="receiptDialog">+ Поступление</button>
+    <button type="button" data-open="saleDialog">+ Продажа</button>
+    <button type="button" id="importBtn" class="secondary" title="Повторно прочитать data/mock_api/*.json">Загрузить из API (имитация)</button>
+    <button type="button" id="resetBtn" class="secondary" title="Вернуть исходные данные задания (data/demo)">Сбросить демо</button>
+  </div>
+</header>
+
+<main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="stale" class="warnings stale-banner" role="alert" hidden></div>
+  <div id="warnings" class="warnings" hidden></div>
+
+  <section class="kpis" id="kpis" aria-label="Ключевые показатели"></section>
+  <p class="hint">Нажмите на любой показатель или строку таблицы — откроется расшифровка: из каких операций он сложился.</p>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Прибыль по товарам</h2>
+      <div id="byProduct"></div>
+      <h2 class="subhead">Товар × площадка</h2>
+      <div id="byProductMarketplace"></div>
+    </section>
+    <section class="card">
+      <h2>Прибыль по площадкам</h2>
+      <div id="byMarketplace"></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Где расходы</h2>
+      <p class="sub" id="expensesCaption"></p>
+      <div class="legend" id="expensesLegend"></div>
+      <div id="expenses"></div>
+    </section>
+    <section class="card">
+      <h2>Деньги в товарных остатках</h2>
+      <p class="sub" id="stockCaption"></p>
+      <div id="stock"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="salesTab" aria-selected="true">Продажи</button>
+      <button type="button" role="tab" data-tab="receiptsTab" aria-selected="false">Поступления</button>
+      <button type="button" role="tab" data-tab="importTab" aria-selected="false">Журнал загрузок API</button>
+    </div>
+    <div id="salesTab" class="tabpanel"></div>
+    <div id="receiptsTab" class="tabpanel" hidden></div>
+    <div id="importTab" class="tabpanel" hidden></div>
+  </section>
+</main>
+
+<dialog id="detailDialog" class="detail">
+  <div class="dialog-head">
+    <h2 id="detailTitle"></h2>
+    <button type="button" class="close" data-close aria-label="Закрыть">×</button>
+  </div>
+  <p id="detailFormula" class="formula"></p>
+  <div id="detailBody"></div>
+</dialog>
+
+<dialog id="receiptDialog">
+  <form method="dialog" data-endpoint="/api/receipts" class="op-form">
+    <div class="dialog-head"><h2>Новое поступление</h2><button type="button" class="close" data-close aria-label="Закрыть">×</button></div>
+    <label>Дата <input type="date" name="date" required></label>
+    <label>Товар <select name="product_id" required></select></label>
+    <label>Количество, шт. <input type="number" name="qty" min="1" step="1" required></label>
+    <label>Цена закупки за шт., ₽ <input type="text" name="unit_cost" inputmode="decimal" required placeholder="1000"></label>
+    <p class="sub">Можно ввести задним числом — FIFO и все показатели пересчитаются.</p>
+    <p class="form-error" hidden></p>
+    <div class="form-actions"><button type="submit">Добавить</button></div>
+  </form>
+</dialog>
+
+<dialog id="saleDialog">
+  <form method="dialog" data-endpoint="/api/sales" class="op-form">
+    <div class="dialog-head"><h2>Новая продажа</h2><button type="button" class="close" data-close aria-label="Закрыть">×</button></div>
+    <label>Дата <input type="date" name="date" required></label>
+    <label>Площадка <select name="marketplace" required></select></label>
+    <label>Товар <select name="product_id" required></select></label>
+    <label>Количество, шт. <input type="number" name="qty" min="1" step="1" required></label>
+    <label>Цена за единицу, ₽ <input type="text" name="unit_price" inputmode="decimal" required placeholder="1500"></label>
+    <fieldset>
+      <legend>Расходы площадки на всю продажу, ₽ (если нет — 0)</legend>
+      <label>Комиссия <input type="text" name="commission" inputmode="decimal" required></label>
+      <label>Логистика <input type="text" name="logistics" inputmode="decimal" required></label>
+      <label>Реклама <input type="text" name="advertising" inputmode="decimal" required></label>
+    </fieldset>
+    <p class="sub">Себестоимость считается автоматически по FIFO. Продажа сверх остатка на дату будет отклонена.</p>
+    <p class="form-error" hidden></p>
+    <div class="form-actions"><button type="submit">Добавить</button></div>
+  </form>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

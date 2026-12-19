@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+data/expim.db
+data/expim.db-*

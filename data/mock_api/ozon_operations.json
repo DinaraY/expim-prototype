@@ -1,0 +1,33 @@
+{
+  "_comment": "Имитация ответа Ozon (упрощённый список финансовых операций). Не точная копия реального API.",
+  "result": {
+    "operations": [
+      {
+        "operation_id": 90000001,
+        "operation_type": "OperationAgentDeliveredToCustomer",
+        "operation_date": "2026-12-05 12:00:00",
+        "posting": {"posting_number": "0001-0001-1", "delivery_schema": "FBO"},
+        "items": [{"sku": 1500100, "name": "Товар А", "quantity": 2, "price": 1500.00}],
+        "accruals_for_sale": 3000.00,
+        "sale_commission": -300.00,
+        "services": [
+          {"name": "MarketplaceServiceItemDirectFlowLogistic", "price": -100.00},
+          {"name": "MarketplaceMarketingActionCostItem", "price": -150.00}
+        ]
+      },
+      {
+        "operation_id": 90000002,
+        "operation_type": "OperationAgentDeliveredToCustomer",
+        "operation_date": "2026-12-07 15:30:00",
+        "posting": {"posting_number": "0001-0002-1", "delivery_schema": "FBO"},
+        "items": [{"sku": 1500200, "name": "Товар Б", "quantity": 2, "price": 1200.00}],
+        "accruals_for_sale": 2400.00,
+        "sale_commission": -240.00,
+        "services": [
+          {"name": "MarketplaceServiceItemDirectFlowLogistic", "price": -120.00},
+          {"name": "MarketplaceMarketingActionCostItem", "price": -80.00}
+        ]
+      }
+    ]
+  }
+}

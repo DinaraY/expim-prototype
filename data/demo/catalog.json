@@ -1,0 +1,11 @@
+{
+  "_comment": "Справочник. Внешние ID площадок условные: в тестовых данных их нет.",
+  "marketplaces": [
+    {"code": "ozon", "name": "Ozon"},
+    {"code": "wb", "name": "Wildberries"}
+  ],
+  "products": [
+    {"sku": "A-001", "name": "Товар А", "external_ids": {"ozon": "1500100", "wb": "250000101"}},
+    {"sku": "B-001", "name": "Товар Б", "external_ids": {"ozon": "1500200", "wb": "250000202"}}
+  ]
+}

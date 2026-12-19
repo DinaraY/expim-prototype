@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light;
+  --surface-0: #f5f6f8;
+  --surface-1: #ffffff;
+  --border: #e3e5e8;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --accent: #1b64be;
+  --series-1: #257de0;   /* комиссия; полосы прибыли */
+  --series-2: #f47230;   /* логистика */
+  --series-3: #00b894;   /* реклама */
+  --critical: #dc3c3d;
+  --warning-bg: #fff6dc;
+  --warning-border: #fbb315;
+  --gap: 2px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+       color: var(--text-primary); background: var(--surface-0); }
+h2 { font-size: 15px; margin: 0 0 10px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: #fff;
+         border-radius: 6px; padding: 6px 12px; }
+button.secondary { background: var(--surface-1); color: var(--accent); }
+button.link { border: 0; background: none; color: var(--accent); padding: 0 4px; text-decoration: underline; }
+input, select { border: 1px solid #c9ccd1; border-radius: 6px; padding: 5px 8px; background: #fff; }
+
+.topbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center;
+          padding: 10px 20px; background: var(--surface-1); border-bottom: 1px solid var(--border); }
+.brand { font-weight: 700; font-size: 17px; }
+.brand span { font-weight: 400; color: var(--text-secondary); font-size: 14px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.filters label { display: flex; gap: 6px; align-items: center; color: var(--text-secondary); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+
+main { max-width: 1280px; margin: 0 auto; padding: 16px 20px 40px; }
+.hint, .sub { color: var(--text-secondary); margin: 4px 0 12px; font-size: 13px; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.kpi { text-align: left; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+       border-radius: 10px; padding: 12px 14px; }
+.kpi:hover, .kpi:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 2px #cce3fd; }
+.kpi .label { color: var(--text-secondary); font-size: 13px; }
+.kpi .value { font-size: 24px; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.kpi .note { color: var(--text-secondary); font-size: 12px; }
+.kpi.incomplete .value { color: var(--critical); font-size: 18px; }
+
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-top: 16px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+        margin-top: 16px; overflow-x: auto; }
+.grid2 .card { margin-top: 0; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+th:first-child, td:first-child, td.text, th.text { text-align: left; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: #f0f6fe; }
+tfoot td { font-weight: 700; border-bottom: 0; }
+td.neg { color: var(--critical); }
+td.muted, span.muted { color: var(--text-secondary); }
+.layers { color: var(--text-secondary); font-size: 12px; white-space: normal; }
+
+/* полоса прибыли в таблице */
+.bar-cell { width: 34%; min-width: 120px; }
+.bar-track { position: relative; height: 12px; }
+.bar { position: absolute; top: 0; height: 12px; border-radius: 0 4px 4px 0; background: var(--series-1); }
+.bar.loss { background: var(--critical); border-radius: 4px 0 0 4px; }
+
+/* сегментированная полоса расходов */
+.stack-row { display: grid; grid-template-columns: 110px 1fr 150px; gap: 10px; align-items: center; margin: 8px 0; }
+.stack { display: flex; gap: var(--gap); height: 18px; }
+.stack .seg { height: 100%; min-width: 2px; }
+.stack .seg:last-child { border-radius: 0 4px 4px 0; }
+.seg.commission { background: var(--series-1); }
+.seg.logistics { background: var(--series-2); }
+.seg.advertising { background: var(--series-3); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+.warnings { background: var(--warning-bg); border: 1px solid var(--warning-border); border-radius: 8px;
+            padding: 8px 12px; margin-bottom: 12px; }
+.warnings p { margin: 4px 0; }
+.toast { position: fixed; right: 20px; bottom: 20px; z-index: 20; max-width: 460px; background: #191919; color: #fff;
+         padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.2); white-space: pre-line; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+.tabs button { background: none; color: var(--text-secondary); border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+dialog { border: 0; border-radius: 12px; padding: 18px 20px; box-shadow: 0 10px 40px rgba(0,0,0,.25); max-width: 96vw; }
+dialog::backdrop { background: rgba(20, 24, 30, .35); }
+dialog.detail { width: 1100px; }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.close { background: none; color: var(--text-secondary); border: 0; font-size: 22px; padding: 0 6px; }
+.formula { background: #f0f6fe; border-radius: 6px; padding: 8px 10px; white-space: pre-line; }
+.op-form { display: grid; gap: 10px; min-width: 340px; }
+.op-form label { display: grid; gap: 4px; color: var(--text-secondary); }
+fieldset { border: 1px solid var(--border); border-radius: 8px; display: grid; gap: 8px; }
+.form-error { color: var(--critical); margin: 0; }
+.form-actions { display: flex; justify-content: flex-end; }
+
+/* данные не соответствуют текущим фильтрам */
+body.stale .kpis, body.stale .card { opacity: .45; }
+.stale-banner { border-color: var(--critical); background: #fdeaea; }
+.tabpanel { padding-top: 2px; }
+h2.subhead { font-size: 13px; color: var(--text-secondary); margin: 16px 0 6px; }
